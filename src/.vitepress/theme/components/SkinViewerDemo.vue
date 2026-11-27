@@ -6,7 +6,7 @@ import type { SkinViewer } from 'skinview3d'
 const stage = ref<HTMLDivElement>()
 const canvas = ref<HTMLCanvasElement>()
 const model = ref<'default' | 'slim'>('default')
-const pose = ref<'idle' | 'walk' | 'run' | 'none'>('idle')
+const pose = ref<'idle' | 'walk' | 'none'>('idle')
 const outerLayer = ref(true)
 const rotating = ref(true)
 const status = ref<'loading' | 'ready' | 'fallback'>('loading')
@@ -20,7 +20,6 @@ let intersectionObserver: IntersectionObserver | undefined
 let motionQuery: MediaQueryList | undefined
 let IdleAnim: typeof import('skinview3d').IdleAnimation | undefined
 let WalkAnim: typeof import('skinview3d').WalkingAnimation | undefined
-let RunAnim: typeof import('skinview3d').RunningAnimation | undefined
 
 const skinUrl = computed(() =>
   withBase(model.value === 'slim' ? '/skins/alex.png' : '/skins/steve.png'),
@@ -70,8 +69,6 @@ function updateMotion() {
     if (!(viewer.animation instanceof IdleAnim)) viewer.animation = new IdleAnim()
   } else if (activePose === 'walk' && WalkAnim) {
     if (!(viewer.animation instanceof WalkAnim)) viewer.animation = new WalkAnim()
-  } else if (activePose === 'run' && RunAnim) {
-    if (!(viewer.animation instanceof RunAnim)) viewer.animation = new RunAnim()
   } else {
     viewer.animation = null
     viewer.playerObject.resetJoints()
@@ -111,10 +108,9 @@ async function init() {
   await nextTick()
   if (!mounted || !canvas.value || !stage.value) return
   try {
-    const { SkinViewer, IdleAnimation, WalkingAnimation, RunningAnimation } = await import('skinview3d')
+    const { SkinViewer, IdleAnimation, WalkingAnimation } = await import('skinview3d')
     IdleAnim = IdleAnimation
     WalkAnim = WalkingAnimation
-    RunAnim = RunningAnimation
     if (!mounted || !canvas.value) return
 
     const current = new SkinViewer({
@@ -223,7 +219,6 @@ onBeforeUnmount(() => {
       <div class="ws-pill-group" role="group" aria-label="动作预设">
         <button type="button" :class="{ active: pose === 'idle' }" @click="pose = 'idle'">待机</button>
         <button type="button" :class="{ active: pose === 'walk' }" @click="pose = 'walk'">行走</button>
-        <button type="button" :class="{ active: pose === 'run' }" @click="pose = 'run'">奔跑</button>
         <button type="button" :class="{ active: pose === 'none' }" @click="pose = 'none'">静止</button>
       </div>
 

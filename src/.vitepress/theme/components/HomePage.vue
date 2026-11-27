@@ -8,20 +8,54 @@ import InteractiveWorkbench from './InteractiveWorkbench.vue'
 const { isDark } = useData()
 const scrollProgress = ref(0)
 const deployMode = ref<'compose' | 'binary'>('compose')
+const deployOs = ref<'unix' | 'windows'>('unix')
 const copiedCatalog = ref(false)
 const copiedDeploy = ref(false)
 
 const catalogUrl = 'https://wishingskin.github.io/plugins/catalog.json'
+const releaseVersion = metaData.latestVersion.replace(/^v/, '')
 
-const composeCmd = `Copy-Item .env.example .env
-# 配置 WS_PUBLIC_URL 与 WS_DATABASE_DSN
+const composeCommands = {
+  unix: `cp .env.example .env
+# 编辑 .env，设置 WS_PUBLIC_URL、WS_DATABASE_DSN 与数据库密码
 docker compose --env-file .env -f deploy/compose.postgres.yaml up -d postgres
 docker compose --env-file .env -f deploy/compose.postgres.yaml run --rm --no-deps app create-admin
-docker compose --env-file .env -f deploy/compose.postgres.yaml up -d app`
+docker compose --env-file .env -f deploy/compose.postgres.yaml up -d app`,
+  windows: `Copy-Item .env.example .env
+# 编辑 .env，设置 WS_PUBLIC_URL、WS_DATABASE_DSN 与数据库密码
+docker compose --env-file .env -f deploy/compose.postgres.yaml up -d postgres
+docker compose --env-file .env -f deploy/compose.postgres.yaml run --rm --no-deps app create-admin
+docker compose --env-file .env -f deploy/compose.postgres.yaml up -d app`,
+}
 
-const binaryCmd = `# 从 GitHub Releases 下载对应平台压缩包并解压后执行
+const binaryCommands = {
+  unix: `# 从 GitHub Releases 下载对应平台压缩包并解压（macOS 将 linux 替换为 darwin）
+tar -xzf wishingskin_${releaseVersion}_linux_amd64.tar.gz
+# 注入 WS_DATABASE_DRIVER、WS_DATABASE_DSN 与 WS_PUBLIC_URL 环境变量后启动
 ./wishingskin create-admin
-./wishingskin serve`
+./wishingskin serve`,
+  windows: `# 从 GitHub Releases 下载 Windows 压缩包并解压
+Expand-Archive wishingskin_${releaseVersion}_windows_amd64.zip -DestinationPath .
+# 设置 WS_DATABASE_DRIVER、WS_DATABASE_DSN 与 WS_PUBLIC_URL 环境变量后启动
+.\\wishingskin.exe create-admin
+.\\wishingskin.exe serve`,
+}
+
+const currentDeployCmd = computed(() =>
+  deployMode.value === 'compose'
+    ? composeCommands[deployOs.value]
+    : binaryCommands[deployOs.value],
+)
+
+function setDeployMode(mode: 'compose' | 'binary') {
+  deployMode.value = mode
+  copiedDeploy.value = false
+}
+
+function setDeployOs(os: 'unix' | 'windows') {
+  deployOs.value = os
+  copiedDeploy.value = false
+}
 
 const currentBiome = computed(() => getBiomeMeta(activeBiome.value))
 const effectiveDark = computed(() => Boolean(currentBiome.value.darkOnly || isDark.value))
@@ -232,8 +266,8 @@ onBeforeUnmount(() => {
           <h2>三分钟启动你的皮肤站</h2>
           <p>默认提供 PostgreSQL / MySQL 8 容器编排与 5 平台免依赖二进制构建，支持直接从 Blessing Skin 6.0.2 迁入。</p>
           <div class="ws-deploy-tabs">
-            <button type="button" :class="{ active: deployMode === 'compose' }" @click="deployMode = 'compose'">Docker Compose</button>
-            <button type="button" :class="{ active: deployMode === 'binary' }" @click="deployMode = 'binary'">预编译二进制</button>
+            <button type="button" :class="{ active: deployMode === 'compose' }" @click="setDeployMode('compose')">Docker Compose</button>
+            <button type="button" :class="{ active: deployMode === 'binary' }" @click="setDeployMode('binary')">预编译二进制</button>
           </div>
           <div class="ws-deploy-links">
             <a class="ws-primary-btn" href="https://github.com/WishingSkin/WishingSkin/releases" target="_blank" rel="noreferrer">下载 {{ metaData.latestVersion }}</a>
@@ -244,12 +278,18 @@ onBeforeUnmount(() => {
 
         <div class="ws-code-panel">
           <div class="ws-code-head">
-            <span>{{ deployMode === 'compose' ? 'deploy/compose.postgres.yaml' : 'Release Archive' }}</span>
-            <button type="button" class="ws-secondary-btn ws-compact-btn" @click="copyText(deployMode === 'compose' ? composeCmd : binaryCmd, 'deploy')">
-              {{ copiedDeploy ? '已复制命令' : '复制命令' }}
-            </button>
+            <div class="ws-code-os-tabs" role="group" aria-label="操作系统">
+              <button type="button" :class="{ active: deployOs === 'unix' }" @click="setDeployOs('unix')">Linux / macOS</button>
+              <button type="button" :class="{ active: deployOs === 'windows' }" @click="setDeployOs('windows')">Windows</button>
+            </div>
+            <div class="ws-code-head-actions">
+              <span class="ws-code-label">{{ deployMode === 'compose' ? 'deploy/compose.postgres.yaml' : 'Release Archive' }}</span>
+              <button type="button" class="ws-secondary-btn ws-compact-btn" @click="copyText(currentDeployCmd, 'deploy')">
+                {{ copiedDeploy ? '已复制命令' : '复制命令' }}
+              </button>
+            </div>
           </div>
-          <pre><code>{{ deployMode === 'compose' ? composeCmd : binaryCmd }}</code></pre>
+          <pre><code>{{ currentDeployCmd }}</code></pre>
         </div>
       </section>
 
@@ -694,13 +734,48 @@ onBeforeUnmount(() => {
 
 .ws-code-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   padding: 8px 12px;
   border-bottom: 1px solid var(--border);
   background: var(--subtle);
   font-size: 12px;
   color: var(--muted);
+}
+
+.ws-code-os-tabs {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.ws-code-os-tabs button {
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.ws-code-os-tabs button + button {
+  border-left: 1px solid var(--border);
+}
+
+.ws-code-os-tabs button.active {
+  background: var(--accent);
+  color: var(--button-text);
+}
+
+.ws-code-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .ws-code-panel pre {
@@ -779,6 +854,9 @@ onBeforeUnmount(() => {
   .ws-feature-grid,
   .ws-plugin-grid {
     grid-template-columns: 1fr;
+  }
+  .ws-code-label {
+    display: none;
   }
 }
 

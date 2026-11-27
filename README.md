@@ -14,21 +14,21 @@
 
 需要 Node.js `24.19.0+` 与 pnpm `11.24.0`，并确保同级目录存在 `../WishingSkin` 与 `../WishingSkin-plugins`（或通过 `WS_CORE_DIR`、`WS_PLUGINS_DIR` 指定路径）：
 
-```powershell
+```bash
 pnpm install
 pnpm run dev
 ```
 
 执行生产构建并本地预览：
 
-```powershell
+```bash
 pnpm run build
 pnpm run preview
 ```
 
 如仅测试同步脚本：
 
-```powershell
+```bash
 pnpm run sync
 ```
 
