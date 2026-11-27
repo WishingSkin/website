@@ -68,7 +68,6 @@ export default defineConfig({
             { text: '社区插件 SDK', link: '/docs/community-plugin-sdk' },
             { text: '架构与数据模型', link: '/docs/architecture' },
             { text: '开发指南', link: '/docs/development-guide' },
-            { text: 'ADR 0001：材质与文件分离', link: '/docs/adr/0001-texture-records-and-files' },
           ],
         },
       ],

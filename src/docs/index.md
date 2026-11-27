@@ -25,4 +25,3 @@
 - [社区插件 SDK](/docs/community-plugin-sdk)：Go 源码插件、Plugin Runtime v2 动态包、iframe 通信桥与 Webhook 契约。
 - [架构与数据模型](/docs/architecture)：前后端分层、数据库 Schema 与核心服务约束。
 - [开发指南](/docs/development-guide)：开发环境搭建、双库集成测试与界面视觉规范。
-- [ADR 0001：材质与文件分离](/docs/adr/0001-texture-records-and-files)：基于内容 Hash 去重的存储架构决策。
