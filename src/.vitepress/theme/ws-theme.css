@@ -1,0 +1,364 @@
+/* WishingSkin Design Tokens & 8 Paired Minecraft Biome Theme Packs */
+:root {
+  --bg: #f4f6fa;
+  --panel: #ffffff;
+  --ink: #202b3d;
+  --muted: #64748b;
+  --border: #dfe5ee;
+  --accent: #3867d6;
+  --accent-hover: #2b55bd;
+  --accent-soft: #edf2fe;
+  --subtle: #f8fafc;
+  --checker: #edf0f5;
+  --button-text: #ffffff;
+  --error: #b33240;
+  --error-bg: #fff1f2;
+  --radius-control: 6px;
+  --radius-card: 12px;
+  --radius-dialog: 16px;
+  --ease-spring: linear(0, 0.012, 0.048, 0.105, 0.178, 0.264, 0.359, 0.459, 0.559, 0.656, 0.745, 0.824, 0.89, 0.943, 0.981, 1.007, 1.02, 1.024, 1.021, 1.015, 1.008, 1.002, 0.999, 0.998, 0.999, 1);
+  --shadow-ink: #000000;
+  --shadow-card: 0 2px 12px color-mix(in srgb, var(--shadow-ink) 6%, transparent);
+  --shadow-overlay: 0 12px 40px color-mix(in srgb, var(--shadow-ink) 20%, transparent);
+  --surface-opacity: 72%;
+  --surface-blur: 18px;
+  --vp-font-family-base: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+}
+
+/* Plains (Light: Plains <-> Dark: Mineshaft) */
+:root[data-theme-pack="plains"]:not([data-theme="dark"]) {
+  --bg: #f2f7ec;
+  --panel: #ffffff;
+  --ink: #1f2e17;
+  --muted: #4b633d;
+  --border: #c5d6b4;
+  --accent: #3d6e22;
+  --accent-hover: #315a1b;
+  --accent-soft: #e6f2d9;
+  --subtle: #f7faf3;
+  --checker: #e8efe0;
+  --button-text: #ffffff;
+}
+:root[data-theme="dark"][data-theme-pack="plains"] {
+  --bg: #13161b;
+  --panel: #1b2028;
+  --ink: #e8eef4;
+  --muted: #9fb0c2;
+  --border: #323c4a;
+  --accent: #56c2d6;
+  --accent-hover: #74d3e4;
+  --accent-soft: #1a333c;
+  --subtle: #222832;
+  --checker: #2a323e;
+  --button-text: #0c171b;
+}
+
+/* Snowy (Light: Snowy Peaks <-> Dark: Ice Caves) */
+:root[data-theme-pack="snowy"]:not([data-theme="dark"]) {
+  --bg: #edf5fb;
+  --panel: #ffffff;
+  --ink: #192b3a;
+  --muted: #42647e;
+  --border: #bfd8ea;
+  --accent: #1f628c;
+  --accent-hover: #174f72;
+  --accent-soft: #e3f2fc;
+  --subtle: #f5fafd;
+  --checker: #e5eff7;
+  --button-text: #ffffff;
+}
+:root[data-theme="dark"][data-theme-pack="snowy"] {
+  --bg: #0a1520;
+  --panel: #122130;
+  --ink: #e7f4fc;
+  --muted: #93bcd6;
+  --border: #254059;
+  --accent: #6ad2f5;
+  --accent-hover: #8edef9;
+  --accent-soft: #15364a;
+  --subtle: #182b3d;
+  --checker: #20374d;
+  --button-text: #081822;
+}
+
+/* Jungle (Light: Tropical Rainforest <-> Dark: Lush Caves) */
+:root[data-theme-pack="jungle"]:not([data-theme="dark"]) {
+  --bg: #eef7eb;
+  --panel: #ffffff;
+  --ink: #192d14;
+  --muted: #3d6433;
+  --border: #b8d5ac;
+  --accent: #256d1b;
+  --accent-hover: #1d5815;
+  --accent-soft: #e2f4dc;
+  --subtle: #f5faf3;
+  --checker: #e4f0df;
+  --button-text: #ffffff;
+}
+:root[data-theme="dark"][data-theme-pack="jungle"] {
+  --bg: #101911;
+  --panel: #18261a;
+  --ink: #e8f4e4;
+  --muted: #9ec096;
+  --border: #2e482f;
+  --accent: #8cc63f;
+  --accent-hover: #a2d75b;
+  --accent-soft: #23381b;
+  --subtle: #203122;
+  --checker: #293e2b;
+  --button-text: #101a0c;
+}
+
+/* Desert (Light: Desert Dunes <-> Dark: Desert Temple) */
+:root[data-theme-pack="desert"]:not([data-theme="dark"]) {
+  --bg: #f9f4e8;
+  --panel: #ffffff;
+  --ink: #332618;
+  --muted: #70573d;
+  --border: #dfcca8;
+  --accent: #945218;
+  --accent-hover: #7b4211;
+  --accent-soft: #f7ebda;
+  --subtle: #fcf9f2;
+  --checker: #f0e6d2;
+  --button-text: #ffffff;
+}
+:root[data-theme="dark"][data-theme-pack="desert"] {
+  --bg: #1a140f;
+  --panel: #261e17;
+  --ink: #f7efe5;
+  --muted: #c9af92;
+  --border: #4a3a2b;
+  --accent: #ec954d;
+  --accent-hover: #f5ab6e;
+  --accent-soft: #3d2817;
+  --subtle: #30251c;
+  --checker: #3d3025;
+  --button-text: #1c1108;
+}
+
+/* Cherry (Light: Cherry Grove <-> Dark: Amethyst Geode) */
+:root[data-theme-pack="cherry"]:not([data-theme="dark"]) {
+  --bg: #fdf4f7;
+  --panel: #ffffff;
+  --ink: #3d1b29;
+  --muted: #7e4b5f;
+  --border: #f0cad7;
+  --accent: #a8325c;
+  --accent-hover: #8f284c;
+  --accent-soft: #fcebf1;
+  --subtle: #fff9fb;
+  --checker: #f8e9ef;
+  --button-text: #ffffff;
+}
+:root[data-theme="dark"][data-theme-pack="cherry"] {
+  --bg: #150e1e;
+  --panel: #21172f;
+  --ink: #f4ecfc;
+  --muted: #bca6d6;
+  --border: #412f5c;
+  --accent: #c692f7;
+  --accent-hover: #d8b2fa;
+  --accent-soft: #32204a;
+  --subtle: #2a1e3b;
+  --checker: #35274a;
+  --button-text: #160c21;
+}
+
+/* Nether (Light: Crimson Forest <-> Dark: Warped Forest) */
+:root[data-theme-pack="nether"]:not([data-theme="dark"]) {
+  --bg: #faf1f2;
+  --panel: #ffffff;
+  --ink: #36191d;
+  --muted: #7c444c;
+  --border: #e4bcc2;
+  --accent: #9e2a3b;
+  --accent-hover: #82202f;
+  --accent-soft: #fbe8eb;
+  --subtle: #fdf7f8;
+  --checker: #f3e3e6;
+  --button-text: #ffffff;
+}
+:root[data-theme="dark"][data-theme-pack="nether"] {
+  --bg: #0a181b;
+  --panel: #112529;
+  --ink: #e6f6f7;
+  --muted: #8ec1c6;
+  --border: #214950;
+  --accent: #3ec4cb;
+  --accent-hover: #64d6dc;
+  --accent-soft: #13393e;
+  --subtle: #162f34;
+  --checker: #1e3d44;
+  --button-text: #06181a;
+}
+
+/* End (Light: End City <-> Dark: Outer Void) */
+:root[data-theme-pack="end"]:not([data-theme="dark"]) {
+  --bg: #f6f3fa;
+  --panel: #ffffff;
+  --ink: #2c2238;
+  --muted: #65577a;
+  --border: #d5cae3;
+  --accent: #6c4687;
+  --accent-hover: #583770;
+  --accent-soft: #f0e8f7;
+  --subtle: #faf8fc;
+  --checker: #ece6f4;
+  --button-text: #ffffff;
+}
+:root[data-theme="dark"][data-theme-pack="end"] {
+  --bg: #0c0a14;
+  --panel: #161224;
+  --ink: #f1ecfa;
+  --muted: #afa3c7;
+  --border: #332a4d;
+  --accent: #b896f0;
+  --accent-hover: #ccb2f7;
+  --accent-soft: #281e42;
+  --subtle: #1e1930;
+  --checker: #28223d;
+  --button-text: #120b1f;
+}
+
+/* Deep Dark (Dark-only: Ancient City & Sculk) */
+:root[data-theme-pack="deep_dark"] {
+  --bg: #061016;
+  --panel: #0c1c24;
+  --ink: #e4f3f6;
+  --muted: #7db4c0;
+  --border: #1b3a47;
+  --accent: #2cc5d4;
+  --accent-hover: #57d6e3;
+  --accent-soft: #10323e;
+  --subtle: #10242e;
+  --checker: #16303d;
+  --button-text: #041418;
+}
+
+/* Map WishingSkin semantic tokens onto VitePress theme variables */
+:root[data-mc-biome="1"] {
+  --vp-c-brand-1: var(--accent);
+  --vp-c-brand-2: var(--accent-hover);
+  --vp-c-brand-3: var(--accent);
+  --vp-c-brand-soft: var(--accent-soft);
+  --vp-c-bg: var(--bg);
+  --vp-c-bg-soft: var(--subtle);
+  --vp-c-bg-alt: var(--panel);
+  --vp-c-bg-elv: var(--panel);
+  --vp-c-text-1: var(--ink);
+  --vp-c-text-2: var(--muted);
+  --vp-c-text-3: var(--muted);
+  --vp-c-border: var(--border);
+  --vp-c-divider: var(--border);
+  --vp-c-gutter: var(--border);
+  --vp-nav-bg-color: color-mix(in srgb, var(--panel) 84%, transparent);
+  --vp-sidebar-bg-color: var(--subtle);
+  --vp-local-search-bg: var(--panel);
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: var(--button-text);
+  --vp-button-brand-bg: var(--accent);
+  --vp-button-brand-hover-bg: var(--accent-hover);
+  --vp-button-brand-hover-text: var(--button-text);
+}
+
+.VPNavBar {
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border)) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  backdrop-filter: blur(14px) saturate(125%);
+}
+
+/* Glass card helper used across homepage showcase */
+.ws-glass {
+  background: color-mix(in srgb, var(--panel) var(--surface-opacity, 72%), transparent);
+  -webkit-backdrop-filter: blur(var(--surface-blur, 18px)) saturate(130%);
+  backdrop-filter: blur(var(--surface-blur, 18px)) saturate(130%);
+  border: 1px solid color-mix(in srgb, var(--border) 76%, #ffffff);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card), inset 0 1px 0 color-mix(in srgb, #ffffff 48%, transparent);
+}
+
+:root[data-theme="dark"] .ws-glass {
+  background: color-mix(in srgb, var(--panel) var(--surface-opacity, 82%), transparent);
+  border-color: var(--border);
+  box-shadow: var(--shadow-card), inset 0 1px 0 color-mix(in srgb, #ffffff 10%, transparent);
+}
+
+.ws-checker {
+  background-color: var(--panel);
+  background-image:
+    linear-gradient(45deg, var(--checker) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--checker) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--checker) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--checker) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.ws-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--button-text);
+  font-size: 14px;
+  font-weight: 650;
+  border: 1px solid transparent;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #ffffff 24%, transparent), inset 0 -2px 0 color-mix(in srgb, #000000 22%, transparent);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+.ws-primary-btn:hover {
+  background: var(--accent-hover);
+  color: var(--button-text);
+}
+.ws-primary-btn:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #000000 18%, transparent);
+}
+
+.ws-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: var(--radius-control);
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+.ws-secondary-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ws-glass,
+  .VPNavBar {
+    background: var(--panel) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-primary-btn,
+  .ws-secondary-btn {
+    transition: none;
+  }
+  .ws-primary-btn:active {
+    transform: none;
+  }
+}

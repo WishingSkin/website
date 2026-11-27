@@ -1,0 +1,21 @@
+{
+  "name": "wishingskin-website",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@11.24.0",
+  "scripts": {
+    "sync": "node scripts/sync-content.mjs",
+    "dev": "pnpm run sync && vitepress dev src",
+    "build": "pnpm run sync && vitepress build src",
+    "preview": "vitepress preview src --host 127.0.0.1 --port 4173"
+  },
+  "dependencies": {
+    "skinview3d": "3.4.2",
+    "vue": "3.5.44"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vitepress": "^1.6.3"
+  }
+}

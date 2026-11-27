@@ -1,0 +1,17 @@
+node_modules/
+_sources/
+src/.vitepress/cache/
+src/.vitepress/dist/
+
+# Synced dynamically by scripts/sync-content.mjs from WishingSkin & WishingSkin-plugins
+src/docs/*.md
+!src/docs/index.md
+src/docs/adr/
+src/plugins/*.md
+!src/plugins/index.md
+src/changelog.md
+src/public/backgrounds/
+src/public/skins/
+src/public/logo.svg
+src/.vitepress/data/catalog.json
+src/.vitepress/data/meta.json
