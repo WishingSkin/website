@@ -44,6 +44,7 @@ const PLUGIN_DIRS = [
   'skin-tools',
   'render-card',
   'server-sync',
+  'cape-studio',
   'ai-skin',
 ]
 
@@ -214,8 +215,8 @@ fs.writeFileSync(
 
 const verMatch = changelogRaw.match(/^##\s+\[(\d+\.\d+\.\d+(?:-[^\]]+)?)\](?:\s*-\s*(\d{4}-\d{2}-\d{2}))?/m)
 const meta = {
-  latestVersion: verMatch ? `v${verMatch[1]}` : 'v0.3.0',
-  releaseDate: verMatch?.[2] || '2026-11-27',
+  latestVersion: verMatch ? `v${verMatch[1]}` : 'v0.4.0',
+  releaseDate: verMatch?.[2] || '2026-12-16',
 }
 
 copyFile(path.join(coreDir, 'docs', 'assets', 'logo.svg'), path.join(srcDir, 'public', 'logo.svg'))

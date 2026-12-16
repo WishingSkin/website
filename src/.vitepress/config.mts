@@ -88,6 +88,7 @@ export default defineConfig({
             { text: '皮肤格式与调色工具', link: '/plugins/skin-tools' },
             { text: '角色渲染与玩家名片', link: '/plugins/render-card' },
             { text: '社群与游戏服务器联动', link: '/plugins/server-sync' },
+            { text: '披风与鞘翅工坊', link: '/plugins/cape-studio' },
             { text: 'AI 皮肤工坊（测试版）', link: '/plugins/ai-skin' },
           ],
         },

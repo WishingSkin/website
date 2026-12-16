@@ -5,7 +5,7 @@
 ## 上手与配置
 
 - [使用指南（玩家与站长）](/docs/user-guide)：角色创建、皮肤/披风上传规范、启动器与服务端接入、日常后台管理。
-- [配置与 CLI 参考](/docs/configuration)：全部环境变量、默认值与 9 个命令行子命令说明。
+- [配置与 CLI 参考](/docs/configuration)：全部环境变量、默认值与 10 个命令行子命令说明。
 - [界面与首页设置](/docs/interface-customization)：品牌文案覆写、多区块首页配置、面板效果与高级颜色调整。
 - [主题包、材质与字体指南](/docs/themes-and-assets)：14 套主题、实景壁纸、`client.jar` 材质提取与开源像素字体。
 - [功能与限制](/docs/feature-matrix)：完整功能清单与明确不支持的设计边界。
@@ -14,8 +14,8 @@
 
 - [生产自部署手册](/docs/deployment)：反向代理、HTTPS/TLS、Docker Compose 与单二进制上线流程。
 - [升级、回退与恢复手册](/docs/upgrade-runbook)：升级前核对、平滑升级、异常回退与隔离校验方案。
-- [备份与恢复](/docs/backup-restore)：备份覆盖范围、每日定时备份、离线 CLI 导出与空目标恢复。
-- [游戏、账号与存储接入](/docs/integrations)：Yggdrasil、多 OIDC 登录、AuthMe/HTTP 连接器、S3 存储与 CDN。
+- [备份与恢复](/docs/backup-restore)：备份覆盖范围、每日定时备份、异地 S3 加密同步与离线 CLI 空目标恢复。
+- [游戏、账号与存储接入](/docs/integrations)：Yggdrasil 启动器与服务端联机辅助、多 OIDC、AuthMe/HTTP、S3 与 CDN。
 
 ## 迁移与开发
 

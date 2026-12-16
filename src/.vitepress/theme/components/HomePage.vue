@@ -74,8 +74,8 @@ const features = [
     action: '查看使用指南',
   },
   {
-    title: 'Yggdrasil 外置登录',
-    body: '完整实现 authlib-injector 协议与角色名非邮箱登录，兼容 PCL2、HMCL、BakaXL 与 Prism Launcher 一键拖拽接入。',
+    title: 'Yggdrasil 外置登录与服务端辅助',
+    body: '完整实现 authlib-injector 协议与角色名非邮箱登录，支持启动器一键拖拽与 Paper / Fabric / Velocity / BungeeCord 启动参数生成。',
     link: '/docs/integrations',
     action: '接入游戏客户端',
   },
@@ -86,8 +86,8 @@ const features = [
     action: '了解主题系统',
   },
   {
-    title: '社区互动、审核与配额',
-    body: '支持公开库点赞与热门榜单、个人通知收件箱、上传人工审核、存储配额热调整、TOTP 两步验证与积分体系。',
+    title: '账号安全、设备管理与社区互动',
+    body: '提供 Passkey 无密码登录、TOTP 两步验证、两阶段换绑邮箱与安全告警、网页/游戏会话逐端撤销，以及公开库榜单、审核与配额体系。',
     link: '/docs/feature-matrix',
     action: '查看功能矩阵',
   },
@@ -98,8 +98,8 @@ const features = [
     action: '浏览官方插件',
   },
   {
-    title: '单二进制运维与迁移',
-    body: '支持 MySQL 8 与 PostgreSQL，提供每日定时备份、隔离校验恢复、操作审计与从 Blessing Skin 6.0.2 迁入工具。',
+    title: '单二进制运维、异地备份与迁移',
+    body: '支持 MySQL 8 与 PostgreSQL，提供每日定时备份、异地 S3 加密同步与离线解密、操作审计及 Blessing Skin 6.0.2 迁入工具。',
     link: '/docs/migration-runbook',
     action: '查看迁移手册',
   },
