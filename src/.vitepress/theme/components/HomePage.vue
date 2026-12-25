@@ -297,7 +297,7 @@ onBeforeUnmount(() => {
       <footer class="ws-footer ws-glass">
         <div class="ws-footer-main">
           <strong>WishingSkin</strong>
-          <span>开源于 <a href="https://github.com/WishingSkin" target="_blank" rel="noreferrer">GitHub WishingSkin 组织</a>，源码采用 MIT 许可证。</span>
+          <span>托管于 <a href="https://github.com/WishingSkin" target="_blank" rel="noreferrer">GitHub WishingSkin 组织</a>，程序采用 <a href="https://github.com/WishingSkin/WishingSkin/blob/master/LICENSE" target="_blank" rel="noreferrer">KSAL-SA-1.0</a>，文档采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank" rel="noreferrer">CC BY-NC-SA 4.0</a>。</span>
         </div>
         <div class="ws-footer-links">
           <a :href="withBase('/docs/user-guide')">使用指南</a>
