@@ -46,6 +46,7 @@ const PLUGIN_DIRS = [
   'server-sync',
   'cape-studio',
   'ai-skin',
+  'bot-bridge',
 ]
 
 const ALLOWED_HTML_TAGS = new Set([

@@ -6,7 +6,7 @@
 
 - **单一文档数据源**：本仓库**不复制保存**主仓库手册与插件说明正文。构建时通过 `scripts/sync-content.mjs` 自动同步：
   - 主仓库 `WishingSkin/docs/*.md`（公开手册 16 篇）、`CHANGELOG.md`、Logo、群系壁纸与内置默认皮肤；
-  - 插件仓库 `WishingSkin/plugins` 的 `catalog/catalog.json` 与全部 8 篇子插件 `README.md`。
+  - 插件仓库 `WishingSkin/plugins` 的 `catalog/catalog.json` 与全部 9 篇子插件 `README.md`。
 - **双前缀路径兼容**：通过环境变量 `SITE_BASE` 控制构建基础路径（默认 `/`，在未绑定自定义域名的 GitHub Pages 项目路径下由流水线自动注入 `/website/`）。
 - **插件市场域名隔离**：站点部署于独立项目仓库 `WishingSkin/website`，不会影响 `https://wishingskin.github.io/plugins/catalog.json` 的独立访问与 HTTPS 行为。
 

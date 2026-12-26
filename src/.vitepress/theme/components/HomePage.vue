@@ -68,8 +68,8 @@ const sceneStyle = computed(() => ({
 
 const features = [
   {
-    title: '角色管理与 3D 预览',
-    body: '多角色与稳定 UUID，支持 64–1024 px 高清皮肤策略、衣柜收藏、待机/行走/奔跑动作预览与 2 倍立绘导出。',
+    title: '角色管理、穿搭套装与 3D 预览',
+    body: '多角色与稳定 UUID，支持 Mojang 正版皮肤导入、角色穿搭套装（Outfits）、多版本头颅 /give 指令、高清皮肤策略与 3D 动作预览导出。',
     link: '/docs/user-guide',
     action: '查看使用指南',
   },
@@ -80,26 +80,26 @@ const features = [
     action: '接入游戏客户端',
   },
   {
-    title: '群系实景主题与材质提取',
-    body: '内置默认与 13 套风格主题，支持上传 client.jar 原生提取 112 键方块纹理与粒子贴图，自带 3 套开源像素字体。',
+    title: '主题包、布局预设与多语言',
+    body: '内置默认与 13 套群系风格主题，支持 .wstheme.zip 主题包、layoutPreset 布局预设、client.jar 原生材质提取与简/繁/英多语言切换。',
     link: '/docs/themes-and-assets',
     action: '了解主题系统',
   },
   {
-    title: '账号安全、设备管理与社区互动',
-    body: '提供 Passkey 无密码登录、TOTP 两步验证、两阶段换绑邮箱与安全告警、网页/游戏会话逐端撤销，以及公开库榜单、审核与配额体系。',
+    title: '账号安全、创作者主页与精选合集',
+    body: '提供 Passkey、TOTP 两步验证、会话逐端撤销与安全告警，以及公开库精选合集、创作者主页、自定义邀请码/积分码与配额体系。',
     link: '/docs/feature-matrix',
     action: '查看功能矩阵',
   },
   {
-    title: 'Plugin Runtime v2 插件生态',
-    body: '内置官方 Ed25519 签名公钥与安全重定向客户端，支持后台一键订阅市场目录、同步审核钩子与用户工具工作台。',
+    title: '9 大官方插件与群聊机器人桥接',
+    body: 'Plugin Runtime v2 内置官方 Ed25519 验签，覆盖双引擎 AI 重绘、旗帜披风/鞘翅、群聊绑定与原子签到（支持 host.points.checkin 与卸载保留/清除配置）。',
     link: '/plugins/',
     action: '浏览官方插件',
   },
   {
-    title: '单二进制运维、异地备份与迁移',
-    body: '支持 MySQL 8 与 PostgreSQL，提供每日定时备份、异地 S3 加密同步与离线解密、操作审计及 Blessing Skin 6.0.2 迁入工具。',
+    title: '运营趋势、批量运维与安全迁移',
+    body: '支持 MySQL 8 与 PostgreSQL（Schema 32），提供运营趋势、批量运维、每日异地 S3 加密备份及 Blessing Skin 6.0.2 迁入工具。',
     link: '/docs/migration-runbook',
     action: '查看迁移手册',
   },
@@ -170,7 +170,7 @@ onBeforeUnmount(() => {
           </div>
           <h1>开源自托管 Minecraft 皮肤站与外置登录平台</h1>
           <p class="ws-hero-desc">
-            单个 Go 二进制集成 Vue 3 工作台、Yggdrasil 认证、Plugin Runtime v2 插件生态与双幕群系实景主题，同时支持 MySQL 8 与 PostgreSQL 部署。
+            单个 Go 二进制集成 Vue 3 工作台（简/繁/英多语言）、Yggdrasil 认证、9 大官方插件与群聊机器人桥接、.wstheme.zip 主题包与双幕群系实景主题，同时支持 MySQL 8 与 PostgreSQL（Schema 32）部署。
           </p>
           <div class="ws-hero-actions">
             <a class="ws-primary-btn" :href="withBase('/docs/deployment')">快速部署</a>

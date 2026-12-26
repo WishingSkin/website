@@ -90,6 +90,7 @@ export default defineConfig({
             { text: '社群与游戏服务器联动', link: '/plugins/server-sync' },
             { text: '披风与鞘翅工坊', link: '/plugins/cape-studio' },
             { text: 'AI 皮肤工坊（测试版）', link: '/plugins/ai-skin' },
+            { text: '群聊机器人桥接', link: '/plugins/bot-bridge' },
           ],
         },
       ],
